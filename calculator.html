@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cât costă casa ta la roșu? – Calculator gratuit Cantitar</title>
+<meta name="description" content="Calculator gratuit: află în 30 de secunde cât costă structura casei tale la roșu, cu materialele principale. Fără cont, fără date personale.">
+<meta property="og:title" content="Cât costă casa ta la roșu? Calculator gratuit">
+<meta property="og:description" content="Introduci dimensiunile și afli pe loc costul estimat la roșu + materialele principale. Fără cont.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e85d04'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='bold' font-size='20' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--ink:#14213d;--muted:#5b6475;--accent:#e85d04;--accent-ink:#ffffff;--bg:#ffffff;--soft:#f3f5f8;--line:#dde2ea;--good:#1b7f4b;--warn:#b54708}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e9edf3;--muted:#a6afbd;--bg:#10151d;--soft:#18202b;--line:#2a3442;--good:#4cc38a;--warn:#f79009}}
+  :root[data-theme="dark"]{--ink:#e9edf3;--muted:#a6afbd;--bg:#10151d;--soft:#18202b;--line:#2a3442;--good:#4cc38a;--warn:#f79009}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header{padding:32px 0 8px}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:20px;text-decoration:none;color:var(--ink)}
+  .brand span{color:var(--accent)}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.12;letter-spacing:-.03em;margin:20px 0 10px}
+  .lead{color:var(--muted);font-size:18px;margin:0 0 24px}
+  form{background:var(--soft);border-radius:14px;padding:20px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+  .hint{font-weight:400;color:var(--muted);font-size:13px}
+  input,select{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+  .full{grid-column:1/-1}
+  button{font:inherit;font-weight:700;background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:14px;cursor:pointer}
+  @media (max-width:560px){form{grid-template-columns:1fr}}
+  #out{margin:28px 0}
+  .big{font-size:clamp(30px,6vw,44px);font-weight:800;letter-spacing:-.03em;margin:4px 0}
+  .muted{color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+  .card{background:var(--soft);border-radius:12px;padding:16px}
+  .card b{display:block;font-size:20px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 20px}
+  td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  th{color:var(--muted);font-weight:600;font-size:14px}
+  h2{font-size:22px;letter-spacing:-.02em;margin:28px 0 8px}
+  .verdict{border-left:4px solid var(--line);padding:12px 14px;background:var(--soft);border-radius:8px;margin:12px 0}
+  .verdict.good{border-color:var(--good)}.verdict.warn{border-color:var(--warn)}
+  .cta{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:16px;border-radius:12px;margin:10px 0}
+  .cta.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .note{font-size:13px;color:var(--muted)}
+  footer{padding:32px 0 56px;border-top:1px solid var(--line);margin-top:32px;font-size:14px;color:var(--muted)}
+  footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./">Canti<span>tar</span></a>
+  <h1>Cât costă casa ta la roșu?</h1>
+  <p class="lead">Introdu dimensiunile și afli pe loc o estimare a costului structurii și a materialelor principale. Gratuit, fără cont, fără date personale.</p>
+</header>
+
+<form id="f" onsubmit="event.preventDefault();run()">
+  <div><label for="L">Lungime casă <span class="hint">(m, exterior)</span></label><input id="L" type="number" min="5" max="30" step="0.1" value="10" required></div>
+  <div><label for="B">Lățime casă <span class="hint">(m, exterior)</span></label><input id="B" type="number" min="5" max="30" step="0.1" value="10" required></div>
+  <div><label for="niv">Regim de înălțime</label>
+    <select id="niv"><option value="1">Parter</option><option value="2" selected>Parter + Etaj (P+1)</option><option value="3">P+2</option></select></div>
+  <div><label for="roof">Învelitoare acoperiș</label>
+    <select id="roof"><option value="metal" selected>Țiglă metalică</option><option value="ceramic">Țiglă ceramică</option></select></div>
+  <div class="full"><label for="oferta">Ai deja o ofertă de la un constructor? <span class="hint">(opțional, lei, pentru „la roșu”)</span></label><input id="oferta" type="number" min="0" step="1000" placeholder="ex. 320000"></div>
+  <button class="full" type="submit">Calculează costul</button>
+</form>
+
+<div id="out" hidden></div>
+
+<footer>
+  Calculatorul face o <b>estimare orientativă</b> pentru o casă pe fundații continue, cu zidărie de cărămidă cu goluri, centuri, stâlpișori, planșee de beton și șarpantă de lemn. Prețurile sunt medii de piață estimate (material + manoperă + cheltuieli și profitul constructorului). Nu este o ofertă și nu înlocuiește proiectul tehnic. Prețurile reale variază după zonă, teren, proiect și constructor.<br><br>
+  <b>Cantitar</b> · Andrei Avram, student în anul IV la Facultatea de Construcții, Baia Mare · <a href="tel:+40755363186">0755 363 186</a> · <a href="./">Pentru firme de construcții</a>
+</footer>
+</div>
+
+<script>
+// Același model ca src/oferta/generate_oferta.py (verificat: 10x10, P+1, țiglă metalică = 302.827 lei fără TVA).
+const P = {Hniv:2.8,tExt:.3,tInt:.25,hCent:.3,bFund:.5,hFund:1.2,supr:.1,hSoclu:.6,bSoclu:.3,
+  lFer:1.2,hFer:1.4,nUe:2,lUe:1,hUe:2.1,lUi:.9,hUi:2.1,aSt:.3,tPlaca:.1,tBalast:.2,tPlans:.15,
+  panta:30,streas:.6,indir:.1,profit:.1,tva:.21,pierd:.05};
+const ROOF = {metal:{name:"țiglă metalică",mat:48,man:35,lemn:.035},ceramic:{name:"țiglă ceramică",mat:85,man:50,lemn:.045}};
+
+function compute(L,B,niv,roofKey){
+  const r = ROOF[roofKey], p = P;
+  const Per = 2*(L+B), Lint = .5*Per, Aint = (L-2*p.tExt)*(B-2*p.tExt), Adesf = L*B*niv;
+  const nFer = Math.max(4,Math.round(Adesf*.06)), nUi = Math.max(2,Math.round(Adesf*.03)), nSt = Math.round(Per/2.5);
+  const Lfund = Per+Lint, Hzid = p.Hniv-p.hCent, nPlans = niv;
+  const Gext = nFer*p.lFer*p.hFer + p.nUe*p.lUe*p.hUe, Gint = nUi*p.lUi*p.hUi;
+  const Aacop = (L+2*p.streas)*(B+2*p.streas)/Math.cos(p.panta*Math.PI/180);
+  const Pstreas = 2*((L+2*p.streas)+(B+2*p.streas));
+  const q = {};
+  q[1]=Lfund*(p.bFund+p.supr)*p.hFund; q[2]=Per*(p.hFund+p.hSoclu); q[3]=Lfund*p.bFund*p.hFund;
+  q[4]=Lfund*2*p.hSoclu; q[5]=Lfund*p.bSoclu*p.hSoclu; q[6]=q[5]*40; q[7]=Aint*p.tBalast; q[8]=Aint*p.tPlaca;
+  q[9]=(Per*Hzid*niv-Gext)*p.tExt; q[10]=(Lint*Hzid*niv-Gint)*p.tInt;
+  q[11]=(Per+Lint)*p.tExt*p.hCent*niv; q[12]=(Per+Lint)*2*p.hCent*niv;
+  q[13]=nSt*p.aSt*p.aSt*Hzid*niv; q[14]=nSt*2*p.aSt*Hzid*niv;
+  q[15]=Aint*p.tPlans*nPlans; q[16]=Aint*nPlans; q[17]=(q[11]+q[13])*130; q[18]=q[15]*100;
+  q[19]=Aacop*r.lemn; q[20]=Aacop; q[21]=Aacop; q[22]=Pstreas+4*niv*p.Hniv;
+  // [capitol, material/UM, manoperă/UM]
+  const pr = {1:["Fundații și placă",0,45],2:["Fundații și placă",30,25],3:["Fundații și placă",420,120],4:["Fundații și placă",35,60],
+    5:["Fundații și placă",460,150],6:["Fundații și placă",5.5,2],7:["Fundații și placă",90,40],8:["Fundații și placă",420,120],
+    9:["Zidărie și structură",700,250],10:["Zidărie și structură",720,250],11:["Zidărie și structură",460,180],12:["Zidărie și structură",35,60],
+    13:["Zidărie și structură",460,200],14:["Zidărie și structură",35,65],15:["Zidărie și structură",460,160],16:["Zidărie și structură",40,55],
+    17:["Zidărie și structură",5.5,2.2],18:["Zidărie și structură",5.5,1.8],
+    19:["Acoperiș",1700,1300],20:["Acoperiș",6,4],21:["Acoperiș",r.mat,r.man],22:["Acoperiș",75,30]};
+  const cap = {}; let mat=0, man=0;
+  for (const k in pr){ const [c,pm,pn]=pr[k]; const v=q[k]*(pm+pn); cap[c]=(cap[c]||0)+v; mat+=q[k]*pm; man+=q[k]*pn; }
+  const k = (1+p.indir)*(1+p.profit);
+  const fara = (mat+man)*k;
+  const materiale = [
+    ["Beton", (q[3]+q[8]+q[5]+q[11]+q[13]+q[15])*(1+p.pierd), "m³"],
+    ["Oțel beton", (q[6]+q[17]+q[18])*(1+p.pierd)/1000, "tone"],
+    ["Cărămidă cu goluri", (q[9]*56+q[10]*45)*(1+p.pierd), "buc"],
+    ["Lemn șarpantă", q[19]*(1+p.pierd), "m³"],
+    ["Învelitoare (" + r.name + ")", q[21]*1.1, "m²"],
+  ];
+  for (const c in cap) cap[c]*=k;
+  return {Adesf, fara, cu: fara*(1+p.tva), cap, materiale, roofName:r.name};
+}
+
+const lei = v => (Math.round(v/1000)*1000).toLocaleString("ro-RO") + " lei";
+const num = (v,d=0) => v.toLocaleString("ro-RO",{maximumFractionDigits:d,minimumFractionDigits:d});
+
+function run(){
+  const L=+document.getElementById("L").value, B=+document.getElementById("B").value;
+  const niv=+document.getElementById("niv").value, roof=document.getElementById("roof").value;
+  const of=+document.getElementById("oferta").value||0;
+  if (!(L>=5&&L<=30&&B>=5&&B<=30)) { alert("Introdu dimensiuni între 5 și 30 m."); return; }
+  const r = compute(L,B,niv,roof);
+  const lo=r.fara*.85, hi=r.fara*1.15;
+  const nivTxt = ["","parter","P+1","P+2"][niv];
+  let verdict = "";
+  if (of>0){
+    const d = (of-r.fara)/r.fara*100;
+    if (of>hi) verdict = `<div class="verdict warn"><b>Oferta ta (${lei(of)}) e cu ~${num(d)}% peste estimarea medie.</b> Poate fi justificată (teren dificil, proiect special, finisaje incluse), dar merită verificată articol cu articol înainte să semnezi.</div>`;
+    else if (of<lo) verdict = `<div class="verdict warn"><b>Oferta ta (${lei(of)}) e cu ~${num(-d)}% sub estimarea medie.</b> Atenție la ce lipsește din ofertă (cantități subestimate, lucrări neincluse), pentru că diferența apare de obicei pe parcurs.</div>`;
+    else verdict = `<div class="verdict good"><b>Oferta ta (${lei(of)}) se încadrează în intervalul estimat.</b> Merită totuși verificat dacă include toate lucrările (fundații, soclu, planșee, acoperiș complet).</div>`;
+  }
+  const base = `Bună ziua! Am folosit calculatorul Cantitar: casă ${num(L,1)} x ${num(B,1)} m, ${nivTxt}, ${r.roofName}. Estimare: ${lei(r.fara)} fără TVA.` + (of>0?` Am o ofertă de ${lei(of)} de la un constructor.`:"");
+  const wa = "https://wa.me/40755363186?text=" + encodeURIComponent(base + " Aș vrea un deviz detaliat pentru proiectul meu.");
+  const waV = "https://wa.me/40755363186?text=" + encodeURIComponent(base + " Aș vrea să-mi verificați oferta constructorului.");
+  const capRows = Object.entries(r.cap).map(([c,v])=>`<tr><td>${c}</td><td>${lei(v)}</td></tr>`).join("");
+  const matRows = r.materiale.map(([n,v,u])=>`<tr><td>${n}</td><td>${num(v, u==="tone"?1:0)} ${u}</td></tr>`).join("");
+  const out = document.getElementById("out");
+  out.hidden = false;
+  out.innerHTML = `
+    <p class="muted">Casă ${num(L,1)} × ${num(B,1)} m, ${nivTxt}, ${r.roofName} · ~${num(r.Adesf)} m² construiți</p>
+    <div class="muted">Cost estimat la roșu (fără TVA)</div>
+    <div class="big">${lei(lo)} – ${lei(hi)}</div>
+    <div class="cards">
+      <div class="card"><span class="muted">Valoare medie</span><b>${lei(r.fara)}</b></div>
+      <div class="card"><span class="muted">Cu TVA (21%)</span><b>${lei(r.cu)}</b></div>
+      <div class="card"><span class="muted">Pe m² construit</span><b>${num(Math.round(r.fara/r.Adesf/10)*10)} lei</b></div>
+    </div>
+    ${verdict}
+    <h2>Pe etape</h2>
+    <table><tr><th>Etapă</th><th>Cost estimat</th></tr>${capRows}</table>
+    <h2>Materiale principale</h2>
+    <table><tr><th>Material</th><th>Cantitate</th></tr>${matRows}</table>
+    <h2>Vrei cifre exacte pentru proiectul tău?</h2>
+    <p>Estimarea de mai sus e pentru o casă „tipică”. Pentru proiectul tău real îți fac <b>antemăsurătoarea și devizul detaliat</b> pe articole (util și pentru bancă sau ca să negociezi cu constructorul), sau <b>verific oferta primită</b> articol cu articol. Răspuns în 48h, de la 200 de lei.</p>
+    <a class="cta" href="${wa}" target="_blank" rel="noopener">Cere deviz detaliat pe WhatsApp</a>
+    <a class="cta alt" href="${waV}" target="_blank" rel="noopener">Vreau să-mi verifici oferta constructorului</a>
+    <p class="note">Nu stocăm nimic din ce introduci. Mesajul de WhatsApp se trimite doar dacă îl trimiți tu.</p>`;
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+}
+</script>
+</body>
+</html>
